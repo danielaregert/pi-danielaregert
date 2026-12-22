@@ -156,7 +156,10 @@
             </div>
             <div class="flex items-center justify-between pt-3 shrink-0">
                 <button id="prev" type="button" class="rounded-full bg-lime-900 text-white px-4 py-2 text-sm disabled:opacity-30">←</button>
-                <span id="counter" class="text-xs"></span>
+                <div class="flex items-center gap-3">
+                    <span id="counter" class="text-xs"></span>
+                    <button id="show-all" type="button" class="rounded-full border border-lime-900 px-4 py-2 text-sm hover:bg-lime-900 hover:text-white transition-colors">Ver todo</button>
+                </div>
                 <button id="next" type="button" class="rounded-full bg-lime-900 text-white px-4 py-2 text-sm disabled:opacity-30">→</button>
             </div>
         </div>
@@ -183,32 +186,26 @@
     const prev = document.getElementById("prev");
     const next = document.getElementById("next");
     const counter = document.getElementById("counter");
+    const showAll = document.getElementById("show-all");
     const sub = "Estos son mis trabajos de 2026.";
-    let current = 0;
+    const projectCount = slides.length - 1;
+    let current = 1;
+    let listMode = false;
+    let typed = false;
 
     function render() {
-        slides.forEach((s, i) => s.classList.toggle("active", i === current));
-        prev.disabled = current === 0;
-        next.disabled = current === slides.length - 1;
-        counter.textContent = current === 0 ? "Inicio" : current + " / " + (slides.length - 1);
+        slides.forEach((s, i) => s.classList.toggle("active", listMode ? i === 0 : i === current));
+        prev.disabled = listMode || current === 1;
+        next.disabled = listMode || current === projectCount;
+        counter.textContent = listMode ? "Todos" : current + " / " + projectCount;
+        showAll.textContent = listMode ? "Volver al carrusel" : "Ver todo";
     }
 
     function go(i) {
-        current = Math.max(0, Math.min(slides.length - 1, i));
+        listMode = false;
+        current = Math.max(1, Math.min(projectCount, i));
         render();
     }
-
-    prev.addEventListener("click", () => go(current - 1));
-    next.addEventListener("click", () => go(current + 1));
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowLeft") go(current - 1);
-        if (e.key === "ArrowRight") go(current + 1);
-    });
-    document.querySelectorAll("[data-goto]").forEach((btn) => {
-        btn.addEventListener("click", () => go(Number(btn.dataset.goto)));
-    });
-
-    render();
 
     function type(text, el, speed, done) {
         let i = 0;
@@ -223,13 +220,34 @@
         }, speed);
     }
 
-    setTimeout(() => {
-        type(sub, subEl, 40, () => {
-            cursor.classList.remove("animate-pulse");
-            cursor.classList.add("opacity-0");
-            projects.classList.remove("opacity-0");
-        });
-    }, 300);
+    function toggleList() {
+        listMode = !listMode;
+        render();
+        if (listMode && !typed) {
+            typed = true;
+            subEl.textContent = "";
+            projects.classList.add("opacity-0");
+            type(sub, subEl, 40, () => {
+                cursor.classList.remove("animate-pulse");
+                cursor.classList.add("opacity-0");
+                projects.classList.remove("opacity-0");
+            });
+        }
+    }
+
+    prev.addEventListener("click", () => go(current - 1));
+    next.addEventListener("click", () => go(current + 1));
+    showAll.addEventListener("click", toggleList);
+    document.addEventListener("keydown", (e) => {
+        if (listMode) return;
+        if (e.key === "ArrowLeft") go(current - 1);
+        if (e.key === "ArrowRight") go(current + 1);
+    });
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", () => go(Number(btn.dataset.goto)));
+    });
+
+    render();
 })();
 </script>
 
