@@ -422,7 +422,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         World.add(world, signBody);
 
         const chars = ["*", "#", "@", "!", "~", "^", "&", "%", "$", "+", "=", "?", "♪", "♫", "✿", "★", "◉", "◕", "♥", "☆", "✧", "づ", "☛", "ᵔ", "ᗜ", "ʕ", "ʔ"];
-        const charColors = ["#ffffff", "#87ceeb"];
+        const charColors = ["#365314"];
         const bodies = [];
         window._matterCharBodies = bodies;
 
@@ -507,10 +507,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             // Dibujar caracteres
             ctx.font = "14px monospace";
-            for (const color of ["#ffffff", "#87ceeb"]) {
+            for (const color of ["#365314"]) {
                 ctx.fillStyle = color;
                 for (const body of bodies) {
-                    if ((body.color || "#ffffff") !== color) continue;
+                    if ((body.color || "#365314") !== color) continue;
                     ctx.save();
                     ctx.translate(body.position.x, body.position.y);
                     ctx.rotate(body.angle);
