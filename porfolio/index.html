@@ -55,13 +55,15 @@
 
 <section class="w-screen h-dvh bg-white flex flex-col items-center justify-center md:px-[1rem] md:pb-[1rem]">
     <div class="bg-gradient-to-br from-pink-100 to-purple-100 w-full h-full rounded-2xl shadow-sm flex flex-col items-center justify-center text-center p-6">
-        <div class="w-full max-w-lg aspect-square p-6 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 outline-2 outline-offset-2 outline-dashed outline-lime-700 flex flex-col text-lime-900">
+        <div class="w-full max-w-lg flex flex-col gap-2">
+            <div class="flex items-center justify-between text-lime-900 text-sm">
+                <span>Estos son mis trabajos de 2026.</span>
+                <button id="show-all" type="button" class="font-bold underline">Ver todo</button>
+            </div>
+        <div class="w-full aspect-square p-6 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 outline-2 outline-offset-2 outline-dashed outline-lime-700 flex flex-col text-lime-900">
             <div id="slides" class="flex-1 min-h-0 w-full">
                 <div class="slide active h-full flex-col items-center gap-3" data-slide="0">
-                    <div class="text-center">
-                        <p class="text-xl min-h-[1.75rem]"><span id="typed-sub"></span><span id="type-cursor" class="opacity-0">▌</span></p>
-                    </div>
-                    <div id="projects" class="flex flex-col gap-2 w-full overflow-y-auto text-left opacity-0 transition-opacity duration-500">
+                    <div id="projects" class="flex flex-col gap-2 w-full overflow-y-auto text-left">
                         <div>
                             <p class="text-lg font-semibold leading-tight">Rediseño, nuevos features y mantenimiento</p>
                             <ul class="text-sm">
@@ -156,12 +158,10 @@
             </div>
             <div class="flex items-center justify-between pt-3 shrink-0">
                 <button id="prev" type="button" class="rounded-full bg-lime-900 text-white px-4 py-2 text-sm disabled:opacity-30">←</button>
-                <div class="flex items-center gap-3">
-                    <span id="counter" class="text-xs"></span>
-                    <button id="show-all" type="button" class="rounded-full border border-lime-900 px-4 py-2 text-sm hover:bg-lime-900 hover:text-white transition-colors">Ver todo</button>
-                </div>
+                <span id="counter" class="text-xs"></span>
                 <button id="next" type="button" class="rounded-full bg-lime-900 text-white px-4 py-2 text-sm disabled:opacity-30">→</button>
             </div>
+        </div>
         </div>
     </div>
 </section>
@@ -179,26 +179,21 @@
 
 <script>
 (function () {
-    const subEl = document.getElementById("typed-sub");
-    const cursor = document.getElementById("type-cursor");
-    const projects = document.getElementById("projects");
     const slides = Array.from(document.querySelectorAll(".slide"));
     const prev = document.getElementById("prev");
     const next = document.getElementById("next");
     const counter = document.getElementById("counter");
     const showAll = document.getElementById("show-all");
-    const sub = "Estos son mis trabajos de 2026.";
     const projectCount = slides.length - 1;
     let current = 1;
     let listMode = false;
-    let typed = false;
 
     function render() {
         slides.forEach((s, i) => s.classList.toggle("active", listMode ? i === 0 : i === current));
         prev.disabled = listMode || current === 1;
         next.disabled = listMode || current === projectCount;
         counter.textContent = listMode ? "Todos" : current + " / " + projectCount;
-        showAll.textContent = listMode ? "Volver al carrusel" : "Ver todo";
+        showAll.textContent = listMode ? "Volver" : "Ver todo";
     }
 
     function go(i) {
@@ -207,32 +202,9 @@
         render();
     }
 
-    function type(text, el, speed, done) {
-        let i = 0;
-        cursor.classList.remove("opacity-0");
-        cursor.classList.add("animate-pulse");
-        const timer = setInterval(() => {
-            el.textContent = text.slice(0, ++i);
-            if (i >= text.length) {
-                clearInterval(timer);
-                done();
-            }
-        }, speed);
-    }
-
     function toggleList() {
         listMode = !listMode;
         render();
-        if (listMode && !typed) {
-            typed = true;
-            subEl.textContent = "";
-            projects.classList.add("opacity-0");
-            type(sub, subEl, 40, () => {
-                cursor.classList.remove("animate-pulse");
-                cursor.classList.add("opacity-0");
-                projects.classList.remove("opacity-0");
-            });
-        }
     }
 
     prev.addEventListener("click", () => go(current - 1));
