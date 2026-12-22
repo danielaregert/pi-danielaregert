@@ -48,12 +48,41 @@
 
 <section class="w-screen h-dvh bg-white flex flex-col items-center justify-center md:px-[1rem] md:pb-[1rem]">
     <div class="bg-gradient-to-br from-pink-100 to-purple-100 w-full h-full rounded-2xl shadow-sm flex flex-col items-center justify-center text-center p-6">
-        <div class="w-full max-w-lg aspect-square p-8 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 outline-2 outline-offset-2 outline-dashed outline-lime-700 flex flex-col items-center justify-center gap-3 text-lime-900">
-            <p class="text-xl">Bienvenido! Estos son mis trabajos de 2026.</p>
-            <p class="text-base">ICB Argentina, ICB Markets</p>
-            <p class="text-base">Tiendas online: Ecobiocosmetica, OpengatesBooks</p>
-            <p class="text-base">Porfolios: Amelia Repetto, Lulu Tanguera</p>
-            <p class="text-base">Landing Pages: Grupo JRT</p>
+        <div class="w-full max-w-lg aspect-square p-8 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 outline-2 outline-offset-2 outline-dashed outline-lime-700 flex flex-col items-center gap-4 text-lime-900">
+            <div class="text-center">
+                <p class="text-2xl"><span id="typed-title"></span><span id="type-cursor" class="opacity-0">▌</span></p>
+                <p class="text-base min-h-[1.5rem]"><span id="typed-sub"></span></p>
+            </div>
+            <ul id="projects" class="flex flex-col gap-2 w-full overflow-y-auto text-left opacity-0 transition-opacity duration-500">
+                <li>
+                    <p class="text-base leading-tight">ICB Argentina</p>
+                    <p class="text-xs text-lime-900/70">Rediseño, nuevos features y mantenimiento</p>
+                </li>
+                <li>
+                    <p class="text-base leading-tight">ICB Markets</p>
+                    <p class="text-xs text-lime-900/70">Rediseño, nuevos features y mantenimiento</p>
+                </li>
+                <li>
+                    <p class="text-base leading-tight">Ecobiocosmetica</p>
+                    <p class="text-xs text-lime-900/70">Tienda online</p>
+                </li>
+                <li>
+                    <p class="text-base leading-tight">OpengatesBooks</p>
+                    <p class="text-xs text-lime-900/70">Tienda online</p>
+                </li>
+                <li>
+                    <p class="text-base leading-tight">Amelia Repetto</p>
+                    <p class="text-xs text-lime-900/70">Porfolio</p>
+                </li>
+                <li>
+                    <p class="text-base leading-tight">Lulu Tanguera</p>
+                    <p class="text-xs text-lime-900/70">Porfolio</p>
+                </li>
+                <li>
+                    <p class="text-base leading-tight">Grupo JRT</p>
+                    <p class="text-xs text-lime-900/70">Landing Page</p>
+                </li>
+            </ul>
         </div>
     </div>
 </section>
@@ -68,6 +97,42 @@
         </li>
     </ul>
 </footer>
+
+<script>
+(function () {
+    const titleEl = document.getElementById("typed-title");
+    const subEl = document.getElementById("typed-sub");
+    const cursor = document.getElementById("type-cursor");
+    const projects = document.getElementById("projects");
+    const title = "Bienvenido!";
+    const sub = "Estos son mis trabajos de 2026.";
+
+    function type(text, el, speed, done) {
+        let i = 0;
+        cursor.classList.remove("opacity-0");
+        cursor.classList.add("animate-pulse");
+        const timer = setInterval(() => {
+            el.textContent = text.slice(0, ++i);
+            if (i >= text.length) {
+                clearInterval(timer);
+                done();
+            }
+        }, speed);
+    }
+
+    setTimeout(() => {
+        type(title, titleEl, 80, () => {
+            setTimeout(() => {
+                type(sub, subEl, 40, () => {
+                    cursor.classList.remove("animate-pulse");
+                    cursor.classList.add("opacity-0");
+                    projects.classList.remove("opacity-0");
+                });
+            }, 250);
+        });
+    }, 300);
+})();
+</script>
 
 <script>
 const menuToggle = document.getElementById('menu-toggle');
