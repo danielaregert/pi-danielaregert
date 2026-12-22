@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Porfolio | Daniela Regert</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+<meta name="description" content="Porfolio de Daniela Regert, full stack web developer">
+<meta property="og:image" content="https://danielaregert.com.ar/img/dani-meta-thumbnail.png" />
+<link rel="icon" type="image/x-icon" href="https://danielaregert.com.ar/img/dani-favicon.ico">
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="http://danielaregert.com.ar/img/dani-meta-thumbnail.png" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/x-icon" href="/img/dani-favicon.ico">
+
+<style>
+    html, body {
+        overflow-x: hidden;
+        margin: 0;
+    }
+
+    @media (min-width: 768px) {
+        #mobile-menu {
+            height: auto !important;
+            overflow: visible !important;
+        }
+    }
+</style>
+</head>
+
+<body class="bg-white text-gray-900 font-sans">
+
+<nav class="fixed top-0 w-full z-50">
+    <div class="flex justify-center md:hidden py-3">
+        <button id="menu-toggle" class="text-lime-900 text-3xl leading-none focus:outline-none" aria-label="Menú" aria-expanded="false">
+            <span id="menu-icon">☰</span>
+        </button>
+    </div>
+    <ul id="mobile-menu" class="flex flex-col md:flex-row items-center md:justify-between gap-1 py-0 md:py-4 md:px-2 overflow-hidden" style="height:0;">
+        <li><a href="/index.html" class="block text-lime-900 py-2 md:py-0 hover:underline">Home</a></li>
+      </ul>
+</nav>
+
+<section class="w-screen h-dvh bg-white flex flex-col items-center justify-center md:px-[1rem] md:pb-[1rem]">
+    <div class="bg-gradient-to-br from-pink-100 to-purple-100 w-full h-full rounded-2xl shadow-sm flex flex-col items-center justify-center text-center p-6">
+        <div class="w-full max-w-lg aspect-square p-8 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 outline-2 outline-offset-2 outline-dashed outline-lime-700"></div>
+    </div>
+</section>
+
+<footer class="fixed bottom-0 w-full z-50" style="background: linear-gradient(0deg,rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);">
+    <ul class="flex justify-center gap-2 md:justify-between">
+        <li><a href="/me-aburro.html" target="_blank" class="text-lime-900 hidden">Me aburro</a></li>
+        <li class="pb-5 pe-5">
+            <a href="https://www.linkedin.com/in/danielaregert/" class="text-lime-900"><i class="bi bi-linkedin"></i></a>
+            <a href="https://github.com/danielaregert" class="text-lime-900"><i class="bi bi-github"></i></a>
+            <a href="https://www.behance.net/danielaregert" class="text-lime-900"><i class="bi bi-behance"></i></a>
+        </li>
+    </ul>
+</footer>
+
+<script>
+const menuToggle = document.getElementById('menu-toggle');
+const menuIcon = document.getElementById('menu-icon');
+const mobileMenu = document.getElementById('mobile-menu');
+let menuOpen = false;
+
+menuToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    menuToggle.setAttribute('aria-expanded', menuOpen);
+    menuIcon.textContent = menuOpen ? '✕' : '☰';
+
+    if (menuOpen) {
+        mobileMenu.style.height = "auto";
+        const h = mobileMenu.offsetHeight;
+        mobileMenu.style.height = "0px";
+        mobileMenu.offsetHeight;
+        gsap.to(mobileMenu, { height: h, duration: 0.5, ease: "power2.out" });
+    } else {
+        gsap.to(mobileMenu, {
+            height: 0,
+            duration: 0.4,
+            ease: "power2.in",
+            onComplete: () => { mobileMenu.style.height = "0px"; }
+        });
+    }
+});
+</script>
+
+</body>
+</html>
