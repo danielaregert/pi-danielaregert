@@ -591,6 +591,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <script>
+    (function () {
+        const mask = document.getElementById("ascii-mask");
+        if (!mask) return;
+        const MAX = 10;
+        let targetX = 0, targetY = 0, curX = 0, curY = 0;
+        window.addEventListener("mousemove", (e) => {
+            targetY = (e.clientX / window.innerWidth - 0.5) * 2 * MAX;
+            targetX = -(e.clientY / window.innerHeight - 0.5) * 2 * MAX;
+        });
+        function tick() {
+            curX += (targetX - curX) * 0.08;
+            curY += (targetY - curY) * 0.08;
+            mask.style.transform = `translate(-50%, -50%) perspective(900px) rotateX(${curX.toFixed(2)}deg) rotateY(${curY.toFixed(2)}deg)`;
+            requestAnimationFrame(tick);
+        }
+        tick();
+    })();
+</script>
+
+<script>
     const menuToggle = document.getElementById('menu-toggle');
     const menuIcon = document.getElementById('menu-icon');
     const mobileMenu = document.getElementById('mobile-menu');
