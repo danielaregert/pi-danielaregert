@@ -188,7 +188,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Cartel de los glaciares - fixed al viewport -->
     <div id="ascii-mask" class="fixed z-40 pointer-events-none" style="left:50%; top:50%; transform:translate(-50%,-50%); overflow:hidden; height:0px;">
-        <pre id="ascii-message" class="blink-sharp text-lime-900" style="font-size:clamp(4px,1.1vw,10px); line-height:1.1; font-family:monospace; text-align:center; white-space:pre; margin:0;">
+        <pre id="ascii-message" class="text-lime-900" style="font-size:clamp(4px,1.1vw,10px); line-height:1.1; font-family:monospace; text-align:center; white-space:pre; margin:0;">
                      -                                                                            
                      #@@@*.                                                :=                     
                       @@@-..::.                                      :-=*@@@@:                    
@@ -414,12 +414,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const W = canvas.width;
         const H = canvas.height;
 
-        setTimeout(() => {
-            const msg = document.getElementById("ascii-message");
-            msg.classList.remove("blink-sharp");
-            msg.classList.add("blink-smooth");
-        }, 2000);
-
         const nozzleLen = H * 0.05; // 5dvh de largo la línea/boquilla
 
         // Piso para que se acumulen
@@ -565,6 +559,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             ctx && ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
     }
+</script>
+
+<script>
+    (function () {
+        const pre = document.getElementById("ascii-message");
+        if (!pre) return;
+        const colors = ["#365314", "#ec4899"];
+        const colorize = (node) => {
+            for (const child of Array.from(node.childNodes)) {
+                if (child.nodeType === Node.TEXT_NODE) {
+                    const frag = document.createDocumentFragment();
+                    for (const ch of child.textContent) {
+                        if (ch.trim() === "") {
+                            frag.appendChild(document.createTextNode(ch));
+                            continue;
+                        }
+                        const span = document.createElement("span");
+                        span.textContent = ch;
+                        span.style.color = colors[Math.floor(Math.random() * colors.length)];
+                        frag.appendChild(span);
+                    }
+                    node.replaceChild(frag, child);
+                } else if (child.nodeType === Node.ELEMENT_NODE) {
+                    colorize(child);
+                }
+            }
+        };
+        colorize(pre);
+    })();
 </script>
 
 <script>
